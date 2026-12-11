@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hwinfo-tui: live hardware sensor charts in your terminal</title>
+<meta name="description" content="hwinfo-tui plots HWiNFO64's sensor log as live charts in your terminal: temperatures, power, clocks and usage over time.">
+<meta property="og:title" content="hwinfo-tui: see what your hardware does over time">
+<meta property="og:description" content="Live charts of HWiNFO64's sensors, in your terminal.">
+<meta property="og:image" content="https://hwinfo-tui.juanjofuchs.com/media/demo-poster.png">
+<meta property="og:url" content="https://hwinfo-tui.juanjofuchs.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="wrap bar">
+  <a class="name" href="./"><img src="mark.png" alt="" width="24" height="24">hwinfo-tui</a>
+  <nav>
+    <a href="#story">What it found</a>
+    <a href="#install">Install</a>
+    <a href="#writing">Writing</a>
+    <a href="https://github.com/JuanjoFuchs/hwinfo-tui">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>See what your hardware does over time</h1>
+    <p>hwinfo-tui plots HWiNFO64's sensors as live charts in your terminal, so you can see if a temperature just spiked or has been climbing for ten minutes.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/JuanjoFuchs/hwinfo-tui">Get it on GitHub</a>
+      <a class="btn" href="#story">See what it found</a>
+    </div>
+  </div>
+  <figure>
+    <video width="800" height="500" src="media/demo.mp4" poster="media/demo-poster.png" autoplay loop muted playsinline preload="auto" aria-label="Four terminal panes of hwinfo-tui charting power, temperatures, GPU clocks and usage as the laptop goes under load."></video>
+    <figcaption>Four panes on my laptop as it goes under load.</figcaption>
+  </figure>
+  <div class="handoff">
+    <h2 class="handoff-title">Hand this to your agent</h2>
+    <p class="handoff-line"><code id="line">Read <a class="handoff-link" href="install.md">https://hwinfo-tui.juanjofuchs.com/<wbr>install.md</a> and set up hwinfo-tui for me.</code><button class="copy" type="button">Copy</button></p>
+  </div>
+</div>
+
+<section id="story">
+  <div class="wrap">
+    <h2>It found my laptop's bad thermal paste</h2>
+    <p class="lede">My laptop throttled for two years. I pasted these charts into Claude Code and it spotted the cause: the CPU package ran much hotter than its cores, so the heat wasn't reaching the heatsink. <a href="https://juanjofuchs.com/blog/thermal-paste">Read the story</a></p>
+    <div class="compare">
+      <div>
+        <h3>Before</h3>
+        <p>The package sits near 100 °C and the CPU throttles the whole time.</p>
+        <div class="pair"><img src="media/before-temps.png" alt="Before: CPU package at 100 °C, cores averaging 84 °C."><img src="media/before-throttle.png" alt="Before: thermal throttling reads Yes throughout."></div>
+      </div>
+      <div>
+        <h3>After new thermal paste</h3>
+        <p>The package averages 68 °C and the throttling is gone.</p>
+        <div class="pair"><img src="media/after-temps.png" alt="After: CPU package averaging 68 °C, cores 62 °C."><img src="media/after-throttle.png" alt="After: thermal throttling reads No throughout."></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Name the sensors you want to watch</h2>
+    <code class="cmd">hwinfo-tui monitor sensors.csv "CPU Package" "GPU Temperature" "Total CPU Usage"</code>
+    <div class="facts">
+      <div><h3>Part of a name is enough</h3><p>It matches what you type against the log's sensors. <code>hwinfo-tui list-sensors</code> shows them all.</p></div>
+      <div><h3>Two units on one chart</h3><p>Put temperature on one axis and usage on the other, and see how one follows the other.</p></div>
+      <div><h3>The numbers above the chart</h3><p>Last, minimum, maximum, average and 95th percentile for each sensor.</p></div>
+      <div><h3>It waits for HWiNFO</h3><p>Start it before the log exists, or restart the log while it runs. It picks up by itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><h3>Start HWiNFO64's log</h3><p>Get <a href="https://www.hwinfo.com/">HWiNFO64</a> for Windows, open Sensors and start logging to a CSV file.</p></li>
+      <li><h3>Install hwinfo-tui</h3><p><code>winget install hwinfo-tui</code></p><p>or <code>pip install hwinfo-tui</code></p></li>
+      <li><h3>Point it at the log</h3><p><code>hwinfo-tui monitor sensors.csv "CPU Package"</code></p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <h2>Writing</h2>
+    <ul class="posts">
+      <li><a href="https://juanjofuchs.com/blog/fast-voice"><img src="https://juanjofuchs.com/assets/2026-10-27-gpu-throttled-hwinfo-tui.png" alt=""><strong>How I cut my local voice agent's wait from 15 seconds to under 1</strong><span>hwinfo-tui showed the GPU was throttling.</span></a></li>
+      <li><a href="https://juanjofuchs.com/blog/thermal-paste"><img src="https://juanjofuchs.com/assets/hwinfo-tui-thermal-throttling.png" alt=""><strong>Claude Code made me change my laptop's thermal paste</strong><span>How the charts above led to the fix.</span></a></li>
+      <li><a href="https://juanjofuchs.com/blog/hwinfo-tui"><img src="https://juanjofuchs.com/assets/videos/hwinfo-tui-demo-poster.png" alt=""><strong>How I vibe coded hwinfo-tui in under a day</strong><span>The research and the spec that came before the code.</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>hwinfo-tui is open source under the MIT license. It isn't affiliated with HWiNFO.</span>
+    <span>Built by <a href="https://juanjofuchs.com/">Juan José Fuchs</a>. <a href="https://github.com/JuanjoFuchs/hwinfo-tui">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelector('.copy').addEventListener('click', async e => {
+  await navigator.clipboard.writeText(document.getElementById('line').textContent);
+  e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500);
+});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('video'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+</script>
+</body>
+</html>
